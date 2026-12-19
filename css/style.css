@@ -1,0 +1,126 @@
+:root {
+  --bg-main: #0B0D11;
+  --bg-card: #161922;
+  --border-subtle: #262B38;
+  --brand-red: #EF4444;
+  --brand-orange: #F97316;
+  --brand-green: #10B981;
+  --brand-purple: #8B5CF6;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: #F3F4F6;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100vh;
+  padding-bottom: 94px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Anatomical SVG Muscle States */
+.muscle-part {
+  fill: #2A3142;
+  stroke: #11151E;
+  stroke-width: 1.2;
+  transition: fill 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
+}
+.muscle-interactive .muscle-part { cursor: pointer; }
+.muscle-interactive .muscle-part:hover { fill: #4B5568; }
+.muscle-primary {
+  fill: #EF4444 !important;
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.85));
+  animation: musclePulse 1.8s ease-in-out infinite;
+}
+.muscle-secondary {
+  fill: #F97316 !important;
+  filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.65));
+}
+@keyframes musclePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+/* Exercise Demo Frame */
+.demo-frame {
+  background: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.demo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  background: rgba(5, 7, 11, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; }
+
+/* Animations */
+@keyframes animPushUpDown { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-16px); } }
+@keyframes animPushIncline { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(8px, -14px); } }
+@keyframes animFlyCloseL { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-42deg); } }
+@keyframes animFlyCloseR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(42deg); } }
+@keyframes animRaiseSide { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-72deg); } }
+@keyframes animRaiseSideR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(72deg); } }
+@keyframes animPullDown { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(18px); } }
+@keyframes animRowPull { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-16px); } }
+@keyframes animRowUp { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
+@keyframes animShrug { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+@keyframes animCurl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-105deg); } }
+@keyframes animTricepsPush { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(75deg); } }
+@keyframes animSquatBody { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(18px); } }
+@keyframes animLegPress { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(12px, -10px); } }
+@keyframes animLegExt { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-72deg); } }
+@keyframes animLegCurl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(68deg); } }
+@keyframes animCalf { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+@keyframes animHinge { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(52deg); } }
+@keyframes animFacePull { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(16px); } }
+@keyframes animGlowRed { 0%, 100% { fill: #EF4444; opacity: 1; } 50% { fill: #DC2626; opacity: 0.65; } }
+
+.anim-push { animation: animPushUpDown 2.1s ease-in-out infinite; }
+.anim-incline { animation: animPushIncline 2.1s ease-in-out infinite; }
+.anim-fly-l { transform-origin: 48px 50px; animation: animFlyCloseL 2.2s ease-in-out infinite; }
+.anim-fly-r { transform-origin: 72px 50px; animation: animFlyCloseR 2.2s ease-in-out infinite; }
+.anim-raise-l { transform-origin: 50px 40px; animation: animRaiseSide 2.2s ease-in-out infinite; }
+.anim-raise-r { transform-origin: 70px 40px; animation: animRaiseSideR 2.2s ease-in-out infinite; }
+.anim-pulldown { animation: animPullDown 2.1s ease-in-out infinite; }
+.anim-row-h { animation: animRowPull 2.1s ease-in-out infinite; }
+.anim-row-v { animation: animRowUp 2.1s ease-in-out infinite; }
+.anim-shrug { animation: animShrug 1.8s ease-in-out infinite; }
+.anim-curl { transform-origin: 54px 54px; animation: animCurl 2.0s ease-in-out infinite; }
+.anim-triceps { transform-origin: 56px 50px; animation: animTricepsPush 1.9s ease-in-out infinite; }
+.anim-squat { animation: animSquatBody 2.3s ease-in-out infinite; }
+.anim-legpress { animation: animLegPress 2.2s ease-in-out infinite; }
+.anim-legext { transform-origin: 64px 66px; animation: animLegExt 2.1s ease-in-out infinite; }
+.anim-legcurl { transform-origin: 64px 66px; animation: animLegCurl 2.1s ease-in-out infinite; }
+.anim-calf { animation: animCalf 1.6s ease-in-out infinite; }
+.anim-hinge { transform-origin: 56px 64px; animation: animHinge 2.4s ease-in-out infinite; }
+.anim-facepull { animation: animFacePull 2.0s ease-in-out infinite; }
+.target-muscle { animation: animGlowRed 1.5s ease-in-out infinite; }
